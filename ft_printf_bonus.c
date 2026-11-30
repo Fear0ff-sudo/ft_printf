@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: amanet <amanet@student.42.fr>              +#+  +:+       +#+        */
+/*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:05:30 by amanet            #+#    #+#             */
-/*   Updated: 2026/11/30 14:03:53 by amanet           ###   ########.fr       */
+/*   Updated: 2026/11/30 15:54:15 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,36 +30,16 @@ static int	ft_call_ft(const char *s, va_list args, int *pi)
 	else if (s[argslen] == 'p')
 		return (ft_putvoid(va_arg(args, void *)));
 	else if (s[argslen] == 'd')
-		return (ft_putnbr_cnt(va_arg(args, int)));
+		return (ft_putnbr_cnt(va_arg(args, int), s));
 	else if (s[argslen] == 'i')
-		return (ft_putnbr_cnt(va_arg(args, int)));
+		return (ft_putnbr_cnt(va_arg(args, int), s));
 	else if (s[argslen] == 'u')
-		return (ft_put_unsigned_int(va_arg(args, unsigned int)));
+		return (ft_put_unsigned_int(va_arg(args, unsigned int), s));
 	else if (s[argslen] == 'x')
 		return (ft_put_hexa_low(va_arg(args, unsigned int), s));
 	else if (s[argslen] == 'X')
 		return (ft_put_hexa_up(va_arg(args, unsigned int), s));
 	return (0);
-}
-
-static int	ft_padding(const char *s, int len)
-{
-	int i;
-	int padding;
-
-	i = 0;
-	padding = 0;
-	while (!(ft_isinstr(s[i], "cspdiuxX")))
-	{
-		if(ft_isinstr(s[i], "-"))
-			padding = ft_atoi(s + i + 1);
-		i++;
-	}
-	while (len < padding)
-	{
-		len += ft_putchar_cnt(' ');
-	}
-	return (len);
 }
 
 static int	ft_call_or_print(int *pi, const char *s, va_list args)
@@ -106,7 +86,7 @@ int	ft_printf(const char *s, ...)
 	va_end(args);
 	return (res);
 }
-#include <stdio.h>
+
 #include <limits.h>
 
 int	main(void)
@@ -191,6 +171,13 @@ int	main(void)
 	printf("arg [-] :\n");
 	ft_count = ft_printf("ft   : %#-2x %-10d .\n", 42, -42);
 	real_count = printf("real : %#-2x %-10d .\n", 42, -42);
+	printf("-- ft count   : %d --\n", ft_count);
+	printf("-- real count : %d --\n", real_count);
+	printf("\n");
+
+	printf("arg [0] :\n");
+	ft_count = ft_printf("ft   : %02x %010u %010d %015d.\n", 42, 42, -42, INT_MIN);
+	real_count = printf("real : %02x %010u %010d %015d.\n", 42, 42, -42, INT_MIN);
 	printf("-- ft count   : %d --\n", ft_count);
 	printf("-- real count : %d --\n", real_count);
 	printf("\n");
