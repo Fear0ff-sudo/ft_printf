@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:05:30 by amanet            #+#    #+#             */
-/*   Updated: 2026/11/30 11:28:04 by amanet           ###   ########.fr       */
+/*   Updated: 2026/11/30 14:03:53 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,9 @@ static int	ft_call_ft(const char *s, va_list args, int *pi)
 	int		argslen;
 
 	argslen = 0;
-	while (ft_isinstr(s[argslen], "-0# +"))
+	while (!(ft_isinstr(s[argslen], "cspdiuxX")))
 		argslen++;
 	*pi += argslen;
-	// printf("arglen:%d", argslen);
 	if (s[argslen] == 'c')
 		return (ft_putchar_cnt(va_arg(args, int)));
 	else if (s[argslen] == 's')
@@ -37,24 +36,46 @@ static int	ft_call_ft(const char *s, va_list args, int *pi)
 	else if (s[argslen] == 'u')
 		return (ft_put_unsigned_int(va_arg(args, unsigned int)));
 	else if (s[argslen] == 'x')
-		return (ft_put_hexa_low(va_arg(args, unsigned int)));
+		return (ft_put_hexa_low(va_arg(args, unsigned int), s));
 	else if (s[argslen] == 'X')
-		return (ft_put_hexa_up(va_arg(args, unsigned int)));
+		return (ft_put_hexa_up(va_arg(args, unsigned int), s));
 	return (0);
+}
+
+static int	ft_padding(const char *s, int len)
+{
+	int i;
+	int padding;
+
+	i = 0;
+	padding = 0;
+	while (!(ft_isinstr(s[i], "cspdiuxX")))
+	{
+		if(ft_isinstr(s[i], "-"))
+			padding = ft_atoi(s + i + 1);
+		i++;
+	}
+	while (len < padding)
+	{
+		len += ft_putchar_cnt(' ');
+	}
+	return (len);
 }
 
 static int	ft_call_or_print(int *pi, const char *s, va_list args)
 {
 	int	i;
+	int tempi;
 	int	res;
+	int temp;
 
 	i = *pi;
 	res = 1;
 	if (s[i] == '%' && s[i + 1] != '%')
 	{
-		// printf("\nbefore%d\n", i);
-		res = ft_call_ft(s + i + 1, args, &i);
-		// printf("\nafter%d\n", i);
+		tempi = i;
+		temp = ft_call_ft(s + i + 1, args, &i);
+		res = ft_padding(s + tempi + 1, temp);
 		i++;
 	}
 	else if (s[i] == '%' && s[i + 1] == '%')
@@ -163,6 +184,13 @@ int	main(void)
 	printf("arg [#] :\n");
 	ft_count = ft_printf("ft   : %#x %d \n", 42, -42);
 	real_count = printf("real : %#x %d \n", 42, -42);
+	printf("-- ft count   : %d --\n", ft_count);
+	printf("-- real count : %d --\n", real_count);
+	printf("\n");
+
+	printf("arg [-] :\n");
+	ft_count = ft_printf("ft   : %#-2x %-10d .\n", 42, -42);
+	real_count = printf("real : %#-2x %-10d .\n", 42, -42);
 	printf("-- ft count   : %d --\n", ft_count);
 	printf("-- real count : %d --\n", real_count);
 	printf("\n");
