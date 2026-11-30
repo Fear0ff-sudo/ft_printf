@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:05:30 by amanet            #+#    #+#             */
-/*   Updated: 2026/11/27 15:33:29 by amanet           ###   ########.fr       */
+/*   Updated: 2026/11/30 11:28:04 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,8 @@ static int	ft_call_ft(const char *s, va_list args, int *pi)
 	argslen = 0;
 	while (ft_isinstr(s[argslen], "-0# +"))
 		argslen++;
-	printf("arglen%d", argslen);
+	*pi += argslen;
+	// printf("arglen:%d", argslen);
 	if (s[argslen] == 'c')
 		return (ft_putchar_cnt(va_arg(args, int)));
 	else if (s[argslen] == 's')
@@ -39,7 +40,6 @@ static int	ft_call_ft(const char *s, va_list args, int *pi)
 		return (ft_put_hexa_low(va_arg(args, unsigned int)));
 	else if (s[argslen] == 'X')
 		return (ft_put_hexa_up(va_arg(args, unsigned int)));
-	*pi = *pi + argslen;
 	return (0);
 }
 
@@ -52,9 +52,9 @@ static int	ft_call_or_print(int *pi, const char *s, va_list args)
 	res = 1;
 	if (s[i] == '%' && s[i + 1] != '%')
 	{
-		printf("\nbefore%d\n", i);
+		// printf("\nbefore%d\n", i);
 		res = ft_call_ft(s + i + 1, args, &i);
-		printf("\nafter%d\n", i);
+		// printf("\nafter%d\n", i);
 		i++;
 	}
 	else if (s[i] == '%' && s[i + 1] == '%')
