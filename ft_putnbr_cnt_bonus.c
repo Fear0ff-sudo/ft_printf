@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:31:23 by amanet            #+#    #+#             */
-/*   Updated: 2026/11/30 15:47:36 by amanet           ###   ########.fr       */
+/*   Updated: 2026/12/01 10:49:11 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,13 @@ static long ft_setpadding(const char *s)
 	while (ft_isinstr(s[i], "-0# +"))
 	{
 		if (ft_isinstr(s[i], "0"))
-			res = ft_atoi(s + i + 1);
+		{
+			while (ft_isinstr(s[i], "-0# +"))
+				i++;
+			// printf("\nDEBUG : s + i [%s]\n", s + i);
+			// printf("\nDEBUG : ft_atoi(s + i) [%d]\n", ft_atoi(s + i));
+			return (ft_atoi(s + i));
+		}
 		i++;
 	}
 	return (res);
@@ -69,7 +75,10 @@ int	ft_putnbr_cnt(int n, const char *s)
 		res++;
 	}
 	padding = ft_setpadding(s);
-	while (res + ft_nbrlen(nb) < padding)
+	res += ft_nbrlen(nb);
+	// printf("\n DEBUG : padding %d", padding);
+	// printf("\n DEBUG : res %d\n", res);
+	while (res < padding)
 	{
 		ft_putchar_cnt('0');
 		res++;

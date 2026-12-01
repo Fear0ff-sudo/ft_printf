@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:42:05 by amanet            #+#    #+#             */
-/*   Updated: 2026/11/30 15:52:44 by amanet           ###   ########.fr       */
+/*   Updated: 2026/12/01 10:18:26 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ void	ft_bin_reverse(char *s);
 
 int		ft_isinstr(char c, char *str);
 int		ft_padding(const char *s, int len);
+int		ft_zero_pad_hexa(int n, const char *s);
 
 int		ft_printf(const char *s, ...);
 

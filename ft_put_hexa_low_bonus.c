@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:06:45 by amanet            #+#    #+#             */
-/*   Updated: 2026/11/30 14:26:28 by amanet           ###   ########.fr       */
+/*   Updated: 2026/12/01 11:06:44 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,7 @@ int	ft_put_hexa_low(int n, const char *s)
 			res = ft_putstr_cnt("0x");
 		i++;
 	}
+	res += ft_zero_pad_hexa(n, s);
 	return (ft_put_hexa(n) + res);
 }
 // #include <stdio.h>

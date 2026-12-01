@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:05:30 by amanet            #+#    #+#             */
-/*   Updated: 2026/11/30 15:54:15 by amanet           ###   ########.fr       */
+/*   Updated: 2026/12/01 11:08:44 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -176,8 +176,15 @@ int	main(void)
 	printf("\n");
 
 	printf("arg [0] :\n");
-	ft_count = ft_printf("ft   : %02x %010u %010d %015d.\n", 42, 42, -42, INT_MIN);
-	real_count = printf("real : %02x %010u %010d %015d.\n", 42, 42, -42, INT_MIN);
+	ft_count = ft_printf("ft   : %0#005X %0#15x %012u %010d %015d.\n", 42, -42, 42, 42, INT_MIN);
+	real_count = printf("real : %0#005X %0#15x %012u %010d %015d.\n", 42, -42, 42, 42, INT_MIN);
+	printf("-- ft count   : %d --\n", ft_count);
+	printf("-- real count : %d --\n", real_count);
+	printf("\n");
+
+	printf("arg [+] :\n");
+	ft_count = ft_printf("ft   : %+d %+d.\n", 42, -42);
+	real_count = printf("real : %+d %+d.\n", 42, -42);
 	printf("-- ft count   : %d --\n", ft_count);
 	printf("-- real count : %d --\n", real_count);
 	printf("\n");
