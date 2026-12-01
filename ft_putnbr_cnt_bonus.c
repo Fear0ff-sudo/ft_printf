@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:31:23 by amanet            #+#    #+#             */
-/*   Updated: 2026/12/01 11:30:12 by amanet           ###   ########.fr       */
+/*   Updated: 2026/12/01 11:51:16 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,8 @@ int	ft_putnbr_cnt(int n, const char *s)
 		write(1, "-", 1);
 		res++;
 	}
-	res += ft_space_pad(s, nb);
+	res += ft_space_pad(s, n);
+	res += ft_plus_pad(s, n);
 	padding = ft_setpadding(s);
 	res += ft_nbrlen(nb);
 	// printf("\n DEBUG : padding %d", padding);

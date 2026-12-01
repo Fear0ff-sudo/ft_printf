@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:05:30 by amanet            #+#    #+#             */
-/*   Updated: 2026/12/01 11:37:42 by amanet           ###   ########.fr       */
+/*   Updated: 2026/12/01 11:48:15 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -189,11 +189,11 @@ int	main(void)
 	printf("-- real count : %d --\n", real_count);
 	printf("\n");
 
-	// printf("arg [+] :\n");
-	// ft_count = ft_printf("ft   : %0  5d % d %+d.\n", 42, 42, -42);
-	// real_count = printf("real : %0  5d % d %+d.\n", 42, 42, -42);
-	// printf("-- ft count   : %d --\n", ft_count);
-	// printf("-- real count : %d --\n", real_count);
-	// printf("\n");
+	printf("arg [+] :\n");
+	ft_count = ft_printf("ft   : %+d %+d.\n", 42, -42);
+	real_count = printf("real : %+d %+d.\n", 42, -42);
+	printf("-- ft count   : %d --\n", ft_count);
+	printf("-- real count : %d --\n", real_count);
+	printf("\n");
 	return (0);
 }
