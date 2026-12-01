@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:06:45 by amanet            #+#    #+#             */
-/*   Updated: 2026/12/01 11:06:44 by amanet           ###   ########.fr       */
+/*   Updated: 2026/12/02 00:08:25 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,11 +89,12 @@ int	ft_put_hexa_low(int n, const char *s)
 	while (ft_isinstr(s[i], "-0# +"))
 	{
 		if (ft_isinstr(s[i], "#"))
-			res = ft_putstr_cnt("0x");
+			ft_putstr_cnt("0x");
 		i++;
 	}
 	res += ft_zero_pad_hexa(n, s);
-	return (ft_put_hexa(n) + res);
+	ft_put_hexa(n);
+	return (res);
 }
 // #include <stdio.h>
 

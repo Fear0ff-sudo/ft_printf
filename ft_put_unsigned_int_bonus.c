@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:05:22 by amanet            #+#    #+#             */
-/*   Updated: 2026/12/01 10:49:40 by amanet           ###   ########.fr       */
+/*   Updated: 2026/12/02 00:05:16 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,8 @@ int	ft_put_unsigned_int(unsigned int n, const char *s)
 		ft_putchar_cnt('0');
 		res++;
 	}
-	return (ft_put_unsigned_int_custom(n) + res);
+	ft_put_unsigned_int_custom(n);
+	return (res);
 }
 
 

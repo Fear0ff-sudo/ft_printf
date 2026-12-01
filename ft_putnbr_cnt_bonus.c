@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:31:23 by amanet            #+#    #+#             */
-/*   Updated: 2026/12/01 12:30:28 by amanet           ###   ########.fr       */
+/*   Updated: 2026/12/02 00:04:36 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,8 @@ int	ft_putnbr_cnt(int n, const char *s)
 		ft_putchar_cnt('0');
 		res++;
 	}
-	return (ft_putnbr_custom(nb) + res);
+	ft_putnbr_custom(nb);
+	return (res);
 }
 
 
