@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:09:45 by amanet            #+#    #+#             */
-/*   Updated: 2026/11/30 14:26:26 by amanet           ###   ########.fr       */
+/*   Updated: 2026/12/01 12:32:00 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,6 @@ int	ft_padding(const char *s, int len)
 		i++;
 	}
 	while (len < padding)
-	{
 		len += ft_putchar_cnt(' ');
-	}
 	return (len);
 }

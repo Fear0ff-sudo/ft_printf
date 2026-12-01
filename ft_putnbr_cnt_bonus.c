@@ -6,7 +6,7 @@
 /*   By: amanet <amanet@student.42nice.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:31:23 by amanet            #+#    #+#             */
-/*   Updated: 2026/12/01 11:51:16 by amanet           ###   ########.fr       */
+/*   Updated: 2026/12/01 12:30:28 by amanet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,9 @@ static int ft_setpadding(const char *s)
 
 int	ft_putnbr_cnt(int n, const char *s)
 {
-	int res;
-	long nb;
-	int padding;
+	int		res;
+	long	nb;
+	int		padding;
 
 	res = 0;
 	nb = (long)n;
