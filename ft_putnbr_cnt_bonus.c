@@ -12,9 +12,9 @@
 
 #include "ft_printf_bonus.h"
 
-static int ft_nbrlen(long n)
+static int	ft_nbrlen(long n)
 {
-	long i;
+	long	i;
 
 	i = 1;
 	while (n >= 10)
@@ -28,7 +28,7 @@ static int ft_nbrlen(long n)
 static int	ft_putnbr_custom(long n)
 {
 	char	c;
-	int	res;
+	int		res;
 
 	res = 0;
 	if (n >= 10)
@@ -38,24 +38,50 @@ static int	ft_putnbr_custom(long n)
 	return (res + 1);
 }
 
-static int ft_setpadding(const char *s)
+static int	ft_setpadding(const char *s)
 {
-	int res;
-	int i;
+	int	res;
+	int	i;
 
 	res = 0;
 	i = 0;
 	while (ft_isinstr(s[i], "-0# +"))
 	{
+		if (ft_isinstr(s[i], "-"))
+			return (0);
 		if (ft_isinstr(s[i], "0"))
-		{
-			while (ft_isinstr(s[i], "-0# +"))
-				i++;
-			// printf("\nDEBUG : s + i [%s]\n", s + i);
-			// printf("\nDEBUG : ft_atoi(s + i) [%d]\n", ft_atoi(s + i));
-			return (res + ft_atoi(s + i));
-		}
+			res = 1;
 		i++;
+	}
+	if (res)
+		return (ft_atoi(s + i));
+	return (0);
+}
+
+static int	ft_pad_zeros_nbr(long nb, const char *s, int res)
+{
+	int	padding;
+	int	len;
+
+	if (ft_has_dot(s))
+	{
+		padding = ft_get_prec(s);
+		len = ft_nbrlen(nb);
+		if (padding == 0 && nb == 0)
+			return (res);
+		while (len < padding)
+		{
+			ft_putchar_cnt('0');
+			len++;
+		}
+		return (res + len);
+	}
+	padding = ft_setpadding(s);
+	res += ft_nbrlen(nb);
+	while (res < padding)
+	{
+		ft_putchar_cnt('0');
+		res++;
 	}
 	return (res);
 }
@@ -64,7 +90,6 @@ int	ft_putnbr_cnt(int n, const char *s)
 {
 	int		res;
 	long	nb;
-	int		padding;
 
 	res = 0;
 	nb = (long)n;
@@ -76,20 +101,11 @@ int	ft_putnbr_cnt(int n, const char *s)
 	}
 	res += ft_space_pad(s, n);
 	res += ft_plus_pad(s, n);
-	padding = ft_setpadding(s);
-	res += ft_nbrlen(nb);
-	// printf("\n DEBUG : padding %d", padding);
-	// printf("\n DEBUG : res %d\n", res);
-	while (res < padding)
-	{
-		ft_putchar_cnt('0');
-		res++;
-	}
-	ft_putnbr_custom(nb);
+	res = ft_pad_zeros_nbr(nb, s, res);
+	if (!(ft_has_dot(s) && ft_get_prec(s) == 0 && nb == 0))
+		ft_putnbr_custom(nb);
 	return (res);
 }
-
-
 // int	main(int argc, char **argv)
 // {
 // 	if (argc > 1)

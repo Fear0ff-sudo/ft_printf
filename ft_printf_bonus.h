@@ -13,9 +13,8 @@
 #ifndef FT_PRINTF_BONUS_H
 # define FT_PRINTF_BONUS_H
 
+# include <stdarg.h>
 # include "libft/libft.h"
-
-#include <stdio.h>
 
 int		ft_putchar_cnt(char c);
 int		ft_putstr_cnt(char *s);
@@ -34,6 +33,12 @@ int		ft_padding(const char *s, int len);
 int		ft_zero_pad_hexa(int n, const char *s);
 int		ft_space_pad(const char *s, int n);
 int		ft_plus_pad(const char *s, int n);
+int		ft_width_pad(const char *s, va_list args);
+int		ft_has_dot(const char *s);
+int		ft_get_prec(const char *s);
+int		ft_putstr_prec(char *s, const char *fmt);
+int		ft_str_prec_len(char *s, const char *fmt);
+int		ft_uint_prec_len(unsigned int n, const char *fmt);
 
 int		ft_printf(const char *s, ...);
 

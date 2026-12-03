@@ -12,9 +12,9 @@
 
 #include "ft_printf_bonus.h"
 
-static int ft_unsigned_nbrlen(unsigned int n)
+static int	ft_unsigned_nbrlen(unsigned int n)
 {
-	unsigned int i;
+	unsigned int	i;
 
 	i = 1;
 	while (n >= 10)
@@ -25,24 +25,24 @@ static int ft_unsigned_nbrlen(unsigned int n)
 	return (i);
 }
 
-static long ft_setpadding(const char *s)
+static long	ft_setpadding(const char *s)
 {
-	int res;
-	int i;
+	int	res;
+	int	i;
 
 	res = 0;
 	i = 0;
 	while (ft_isinstr(s[i], "-0# +"))
 	{
+		if (ft_isinstr(s[i], "-"))
+			return (0);
 		if (ft_isinstr(s[i], "0"))
-		{
-			while (ft_isinstr(s[i], "-0# +"))
-				i++;
-			return (ft_atoi(s + i));
-		}
+			res = 1;
 		i++;
 	}
-	return (res);
+	if (res)
+		return (ft_atoi(s + i));
+	return (0);
 }
 
 static int	ft_put_unsigned_int_custom(unsigned int n)
@@ -67,11 +67,18 @@ static int	ft_put_unsigned_int_custom(unsigned int n)
 
 int	ft_put_unsigned_int(unsigned int n, const char *s)
 {
-	int res;
-	int padding;
+	int	res;
+	int	padding;
 
 	res = 0;
-	padding = ft_setpadding(s);
+	if (ft_has_dot(s))
+	{
+		padding = ft_get_prec(s);
+		if (padding == 0 && n == 0)
+			return (0);
+	}
+	else
+		padding = ft_setpadding(s);
 	res += ft_unsigned_nbrlen(n);
 	while (res < padding)
 	{
@@ -81,5 +88,3 @@ int	ft_put_unsigned_int(unsigned int n, const char *s)
 	ft_put_unsigned_int_custom(n);
 	return (res);
 }
-
-

@@ -14,16 +14,20 @@
 
 int	ft_space_pad(const char *s, int n)
 {
-	int res;
-	int i;
+	int	res;
+	int	i;
 
 	res = 0;
 	i = 0;
 	while (ft_isinstr(s[i], "-0# +"))
 	{
+		if (ft_isinstr(s[i], "+"))
+			return (0);
 		if (ft_isinstr(s[i], " ") && n >= 0)
-			return (ft_putchar_cnt(' '));
+			res = 1;
 		i++;
 	}
-	return (res);
+	if (res)
+		return (ft_putchar_cnt(' '));
+	return (0);
 }

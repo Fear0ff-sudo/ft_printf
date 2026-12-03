@@ -81,19 +81,23 @@ static int	ft_put_hexa(int n)
 
 int	ft_put_hexa_low(int n, const char *s)
 {
-	int i;
-	int res;
+	int	i;
+	int	res;
 
 	i = 0;
 	res = 0;
 	while (ft_isinstr(s[i], "-0# +"))
 	{
-		if (ft_isinstr(s[i], "#"))
+		if (ft_isinstr(s[i], "#") && n != 0)
+		{
 			ft_putstr_cnt("0x");
+			break ;
+		}
 		i++;
 	}
 	res += ft_zero_pad_hexa(n, s);
-	ft_put_hexa(n);
+	if (!(ft_has_dot(s) && ft_get_prec(s) == 0 && n == 0))
+		ft_put_hexa(n);
 	return (res);
 }
 // #include <stdio.h>

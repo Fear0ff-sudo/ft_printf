@@ -14,8 +14,8 @@
 
 int	ft_plus_pad(const char *s, int n)
 {
-	int res;
-	int i;
+	int	res;
+	int	i;
 
 	res = 0;
 	i = 0;

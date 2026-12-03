@@ -14,17 +14,21 @@
 
 int	ft_padding(const char *s, int len)
 {
-	int i;
-	int padding;
+	int	i;
+	int	padding;
+	int	has_minus;
 
 	i = 0;
 	padding = 0;
-	while (!(ft_isinstr(s[i], "cspdiuxX")))
+	has_minus = 0;
+	while (ft_isinstr(s[i], "-0# +"))
 	{
-		if(ft_isinstr(s[i], "-"))
-			padding = ft_atoi(s + i + 1);
+		if (ft_isinstr(s[i], "-"))
+			has_minus = 1;
 		i++;
 	}
+	if (has_minus)
+		padding = ft_atoi(s + i);
 	while (len < padding)
 		len += ft_putchar_cnt(' ');
 	return (len);

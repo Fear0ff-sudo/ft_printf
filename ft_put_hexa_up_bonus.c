@@ -61,7 +61,6 @@ static int	ft_put_hexa(int n)
 	int		temp;
 
 	i = 1;
-
 	if (n < 0)
 		return (ft_put_hexa_up_negative(n));
 	temp = n;
@@ -82,19 +81,23 @@ static int	ft_put_hexa(int n)
 
 int	ft_put_hexa_up(int n, const char *s)
 {
-	int i;
-	int res;
+	int	i;
+	int	res;
 
 	i = 0;
 	res = 0;
 	while (ft_isinstr(s[i], "-0# +"))
 	{
-		if (ft_isinstr(s[i], "#"))
+		if (ft_isinstr(s[i], "#") && n != 0)
+		{
 			ft_putstr_cnt("0X");
+			break ;
+		}
 		i++;
 	}
 	res += ft_zero_pad_hexa(n, s);
-	ft_put_hexa(n);
+	if (!(ft_has_dot(s) && ft_get_prec(s) == 0 && n == 0))
+		ft_put_hexa(n);
 	return (res);
 }
 // #include <stdio.h>
